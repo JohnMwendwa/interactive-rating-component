@@ -31,14 +31,21 @@
           <img src="images/icon-star.svg" alt="star icon" />
         </div>
         <div class="card__text">
-          <h1>How did we do?</h1>
+          <h1 id="rating-prompt">How did we do?</h1>
           <p>
             Please let us know how we did with your support request. All
             feedback is appreciated to help us improve our offering!
           </p>
         </div>
         <form class="card__ratings">
-          <div class="card__rates">
+          <div
+            class="card__rates"
+            role="radiogroup"
+            aria-labelledby="rating-prompt"
+            aria-describedby="rating-error"
+            aria-required="true"
+            aria-invalid="false"
+          >
             <label for="rating__1">
               <input type="radio" name="rating" id="rating__1" value="1" />
               1
@@ -60,6 +67,9 @@
               5
             </label>
           </div>
+          <p class="rating__error" id="rating-error" role="alert" aria-live="polite" hidden>
+            Please select a rating from 1 to 5 before submitting.
+          </p>
 
           <button type="submit">Submit</button>
         </form>
